@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
+  <rect width="100%" height="100%" fill="#f8fffb"/>
+  <path d="M60 300 q120 -220 240 0 q120 -220 240 0 v20 h-480z" fill="#dff5e3"/>
+  <text x="40" y="120" font-size="30" fill="#0b1220">Mochila Outdoor</text>
+  <text x="40" y="160" font-size="16" fill="#3f6b4a">20L resistente</text>
+</svg>

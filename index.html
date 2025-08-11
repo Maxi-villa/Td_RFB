@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda Online — Productos</title>
+  <meta name="description" content="Tienda online simple creada con HTML, CSS y JavaScript puro. Carrito, búsqueda, filtros y checkout simulado.">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TiendaSimple</h1>
+      <small>Productos seleccionados — sin librerías</small>
+    </div>
+    <div class="actions">
+      <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+      <select id="sortSelect" aria-label="Ordenar">
+        <option value="default">Ordenar</option>
+        <option value="price-asc">Precio: menor ➜ mayor</option>
+        <option value="price-desc">Precio: mayor ➜ menor</option>
+        <option value="name-asc">Nombre: A ➜ Z</option>
+      </select>
+      <button id="cartBtn" aria-haspopup="dialog" aria-controls="cartDrawer">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="filters">
+      <h2>Filtros</h2>
+      <div class="filter-group">
+        <label>Categoria</label>
+        <select id="categoryFilter">
+          <option value="all">Todas</option>
+          <option value="electronica">Electrónica</option>
+          <option value="hogar">Hogar</option>
+          <option value="outdoor">Outdoor</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Precio</label>
+        <input id="priceRange" type="range" min="0" max="500" value="500">
+        <div class="range-value">Hasta $<span id="priceValue">500</span></div>
+      </div>
+      <button id="clearFilters">Limpiar filtros</button>
+    </aside>
+
+    <section class="catalog">
+      <div class="hero">
+        <h2>Los mejores productos seleccionados</h2>
+        <p>Carrito persistente, búsqueda, filtros y checkout simulado — todo con HTML/CSS/JS.</p>
+      </div>
+
+      <div id="productsGrid" class="grid" aria-live="polite">
+        <!-- Products rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <dialog id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras">
+    <form method="dialog" class="cart-content">
+      <header class="cart-header">
+        <h3>Tu Carrito</h3>
+        <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+      </header>
+      <div id="cartItems" class="cart-items">
+        <!-- cart items -->
+      </div>
+      <footer class="cart-footer">
+        <div class="totals">
+          <div>Subtotal: <strong>$<span id="subtotal">0.00</span></strong></div>
+          <div>Envio: <strong>$<span id="shipping">0.00</span></strong></div>
+          <div>Total: <strong>$<span id="total">0.00</span></strong></div>
+        </div>
+        <button id="checkoutBtn" class="primary">Pagar (simulado)</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Product modal -->
+  <dialog id="productModal" class="product-modal" aria-label="Detalle del producto">
+    <button id="closeProduct" class="close-product" aria-label="Cerrar detalle">✕</button>
+    <div class="modal-body">
+      <img id="modalImage" src="" alt="Imagen del producto">
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="price" id="modalPrice"></div>
+        <div class="modal-actions">
+          <label>Cantidad <input id="modalQty" type="number" min="1" value="1"></label>
+          <button id="modalAdd" class="primary">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <small>Hecho con ❤ usando solo HTML, CSS y JavaScript — TiendaSimple</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
